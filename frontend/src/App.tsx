@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useAppStore } from './stores/appStore';
 import BottomNav from './components/BottomNav';
@@ -20,7 +20,7 @@ export default function App() {
   }, []);
 
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 safe-top">
         <main className="pb-20 safe-bottom max-w-lg mx-auto">
           <Routes>
@@ -33,6 +33,6 @@ export default function App() {
         </main>
         <BottomNav />
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
