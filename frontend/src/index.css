@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局样式 - 移动端优先 */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply antialiased;
+  overscroll-behavior-y: contain;
+}
+
+/* 安全区域适配（刘海屏等） */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* 骨架屏动画 */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  @apply bg-gray-200 dark:bg-gray-700 rounded;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  background-size: 200% 100%;
+}
+
+/* 详情页 HTML 内容样式 */
+.job-description {
+  @apply text-sm leading-relaxed;
+}
+
+.job-description h1,
+.job-description h2,
+.job-description h3 {
+  @apply font-bold mt-4 mb-2;
+}
+
+.job-description h2 { @apply text-lg; }
+.job-description h3 { @apply text-base; }
+
+.job-description p {
+  @apply mb-2;
+}
+
+.job-description table {
+  @apply w-full border-collapse my-2 text-xs;
+}
+
+.job-description td,
+.job-description th {
+  @apply border border-gray-300 dark:border-gray-600 px-2 py-1;
+}
+
+.job-description img {
+  @apply max-w-full h-auto rounded;
+}
+
+.job-description a {
+  @apply text-primary-600 dark:text-primary-400 underline;
+}
