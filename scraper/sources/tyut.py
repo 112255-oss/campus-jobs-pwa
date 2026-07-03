@@ -334,25 +334,23 @@ def scrape() -> list[dict]:
                 print(f"[理工] 详情页进度: {i + 1}/{len(jobs)}")
     detail_client.close()
 
-    # 过滤 2027 年相关
-    year_2027_jobs = []
+    # 校园招聘页面上的所有岗位都面向应届毕业生，归入 2027 届招聘
+    # 仅过滤：发布日期在 2026-01-01 之后（或无法解析日期的也保留）
+    filtered_jobs = []
     for job in jobs:
         post_date = job.get("post_date", "")
-        title = job.get("title", "")
-        desc = job.get("description", "")
+        if post_date:
+            try:
+                if post_date >= "2026-01-01":
+                    filtered_jobs.append(job)
+            except Exception:
+                filtered_jobs.append(job)
+        else:
+            # 无法解析日期的也保留（校园招聘页面本身就是应届招聘）
+            filtered_jobs.append(job)
 
-        is_2027 = (
-            "2027" in post_date
-            or "2027" in title
-            or "2027" in desc
-            or "2027届" in title
-            or "2027届" in desc
-        )
-        if is_2027:
-            year_2027_jobs.append(job)
-
-    print(f"[理工] 2027 年相关招聘信息: {len(year_2027_jobs)} 条")
-    return year_2027_jobs
+    print(f"[理工] 有效招聘信息: {len(filtered_jobs)} 条（共抓取 {len(jobs)} 条）")
+    return filtered_jobs
 
 
 if __name__ == "__main__":
